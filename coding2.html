@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AI 出行 — 对话确认</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    /* Page-specific: filled input text style */
+    .input-bar__field--filled {
+      color: var(--color-text-primary);
+      font-size: var(--font-sm);
+      line-height: 1.4;
+      height: auto;
+      min-height: 42px;
+      padding: 10px var(--space-lg);
+      flex-wrap: wrap;
+      align-content: center;
+    }
+
+    .input-bar__field--filled .input-bar__text {
+      flex: 1;
+      font-size: var(--font-sm);
+      color: var(--color-text-primary);
+    }
+  </style>
+</head>
+<body>
+
+<div class="phone-wrapper">
+  <div class="app">
+
+    <!-- Background -->
+    <div class="app__bg">
+      <img
+        src="https://www.figma.com/api/mcp/asset/4c6cdde7-584c-45b4-8d3c-82c9b110c4a0"
+        alt=""
+        data-fallback>
+      <div class="app__bg-fallback" style="display:none"></div>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <span class="status-bar__time">09:41</span>
+      <div class="status-bar__icons">
+        <img src="https://www.figma.com/api/mcp/asset/9d4aa0ad-8010-4a5b-bbd8-74cf26f4d956" alt="signal" data-fallback>
+        <span style="display:none; font-size:11px; color:#1a1a2e">▂▄▆</span>
+        <img src="https://www.figma.com/api/mcp/asset/74cedd14-0eeb-4065-9c47-2d61e6bc17e8" alt="wifi"   data-fallback>
+        <span style="display:none; font-size:11px; color:#1a1a2e">WiFi</span>
+        <img src="https://www.figma.com/api/mcp/asset/90ac09ca-4d24-44e5-8902-9d651d137ed5" alt="battery" data-fallback>
+        <span style="display:none; font-size:11px; color:#1a1a2e">🔋</span>
+      </div>
+    </div>
+
+    <!-- Nav Bar -->
+    <div class="nav-bar">
+      <button class="nav-btn" aria-label="返回" onclick="history.back()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+      </button>
+      <button class="nav-btn" aria-label="菜单">
+        <svg viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="5"  r="1.2" fill="#333"/>
+          <circle cx="12" cy="12" r="1.2" fill="#333"/>
+          <circle cx="12" cy="19" r="1.2" fill="#333"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Hero: Avatar + Trip + Wish -->
+    <div class="hero">
+      <img
+        class="hero__avatar"
+        src="https://www.figma.com/api/mcp/asset/350f0f81-6fb6-4b96-b7da-3b16af70ada2"
+        alt="AI 助手"
+        data-fallback>
+      <div class="hero__avatar-fallback" style="display:none">🐰</div>
+
+      <div class="hero__trip">
+        <div class="trip-pill">
+          <div class="trip-pill__origin">
+            <span class="trip-pill__dot trip-pill__dot--purple"></span>
+            现在
+          </div>
+          <span class="trip-pill__arrow">去</span>
+          <div class="trip-pill__dest">
+            <span class="trip-pill__dot trip-pill__dot--pink"></span>
+            望京恒电大厦
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__wish">
+        <p class="wish-text">
+          希望<span class="wish-text__blank">速度优先，安静司机</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Main Card -->
+    <div class="main-card">
+      <div class="main-card__scroll">
+
+        <!-- Options (3 rows, no disabled) -->
+        <div class="section">
+          <div class="options-grid" id="optionsGrid">
+
+            <label class="option-card" for="opt-pet">
+              <input type="checkbox" class="option-checkbox" id="opt-pet">
+              <div class="option-inner">
+                <div class="option-left">
+                  <span class="option-icon">🐾</span>
+                  <span class="option-label">宠物友好</span>
+                </div>
+                <div class="option-check">
+                  <svg class="option-check__icon" viewBox="0 0 12 12" fill="none">
+                    <polyline points="2,6 5,9 10,3" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+            </label>
+
+            <label class="option-card" for="opt-luggage">
+              <input type="checkbox" class="option-checkbox" id="opt-luggage">
+              <div class="option-inner">
+                <div class="option-left">
+                  <span class="option-icon">🧳</span>
+                  <span class="option-label">大件行李</span>
+                </div>
+                <div class="option-check">
+                  <svg class="option-check__icon" viewBox="0 0 12 12" fill="none">
+                    <polyline points="2,6 5,9 10,3" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+            </label>
+
+            <label class="option-card" for="opt-speed">
+              <input type="checkbox" class="option-checkbox" id="opt-speed" checked>
+              <div class="option-badge">为你推荐</div>
+              <div class="option-inner">
+                <div class="option-left">
+                  <span class="option-icon">⚡</span>
+                  <span class="option-label">速度优先</span>
+                </div>
+                <div class="option-check">
+                  <svg class="option-check__icon" viewBox="0 0 12 12" fill="none">
+                    <polyline points="2,6 5,9 10,3" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+            </label>
+
+            <label class="option-card" for="opt-gender">
+              <input type="checkbox" class="option-checkbox" id="opt-gender">
+              <div class="option-inner">
+                <div class="option-left">
+                  <span class="option-icon">👤</span>
+                  <span class="option-label">同性司机</span>
+                </div>
+                <div class="option-check">
+                  <svg class="option-check__icon" viewBox="0 0 12 12" fill="none">
+                    <polyline points="2,6 5,9 10,3" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+            </label>
+
+            <label class="option-card" for="opt-air">
+              <input type="checkbox" class="option-checkbox" id="opt-air">
+              <div class="option-inner">
+                <div class="option-left">
+                  <span class="option-icon">🍃</span>
+                  <span class="option-label">空气清新</span>
+                </div>
+                <div class="option-check">
+                  <svg class="option-check__icon" viewBox="0 0 12 12" fill="none">
+                    <polyline points="2,6 5,9 10,3" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+            </label>
+
+            <label class="option-card" for="opt-biz">
+              <input type="checkbox" class="option-checkbox" id="opt-biz">
+              <div class="option-inner">
+                <div class="option-left">
+                  <span class="option-icon">💼</span>
+                  <span class="option-label">商务用车</span>
+                </div>
+                <div class="option-check">
+                  <svg class="option-check__icon" viewBox="0 0 12 12" fill="none">
+                    <polyline points="2,6 5,9 10,3" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+            </label>
+
+          </div>
+        </div>
+
+        <!-- Chat bubble -->
+        <div class="section">
+          <div class="chat-list">
+            <div class="chat-bubble">
+              现在去望京恒电大厦，希望速度优先，安静司机，到达后麻烦稍等我两分钟，我马上下来。
+            </div>
+          </div>
+        </div>
+
+        <!-- Edit auto-reply link -->
+        <div class="edit-bar">
+          <svg viewBox="0 0 16 16" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11.5 2.5 L13.5 4.5 L5 13 L2 14 L3 11 Z"/>
+            <line x1="9.5" y1="4.5" x2="11.5" y2="6.5"/>
+          </svg>
+          编辑自动回复
+        </div>
+
+        <!-- Quick replies -->
+        <div class="quick-replies">
+          <button class="quick-reply" onclick="App.showToast('已选择：到达后麻烦稍等我两分钟，我马上下来')">
+            <span class="quick-reply__dot"></span>
+            到达后麻烦稍等我两分钟，我马上下来
+          </button>
+          <button class="quick-reply" onclick="App.showToast('已选择：路上想休息一会儿，麻烦不要放歌，谢谢师傅')">
+            <span class="quick-reply__dot"></span>
+            路上想休息一会儿，麻烦不要放歌，谢谢师傅
+          </button>
+          <button class="quick-reply" onclick="App.showToast('已选择：定位在路边，我在公交站旁等您')">
+            <span class="quick-reply__dot"></span>
+            定位在路边，我在公交站旁等您
+          </button>
+          <button class="quick-reply" onclick="App.showToast('已选择：师傅您好，我定位准确，不用发信息打电话')">
+            <span class="quick-reply__dot"></span>
+            师傅您好，我定位准确，不用发信息打电话
+          </button>
+        </div>
+
+        <div style="height: 8px;"></div>
+      </div>
+
+      <!-- Input Bar (with filled text) -->
+      <div class="main-card__footer">
+        <div class="input-bar">
+          <button class="input-bar__mic" aria-label="语音输入">
+            <img
+              src="https://www.figma.com/api/mcp/asset/83cd565e-65fd-43ec-8397-e93e732d3c2a"
+              alt="麦克风"
+              data-fallback>
+            <span style="display:none; font-size:18px">🎤</span>
+          </button>
+          <div class="input-bar__field input-bar__field--filled">
+            <span class="input-bar__text">现在去望京恒电大厦，希望速度优先，安静司机，到达后麻烦稍等我两分钟，我马上下来。</span>
+          </div>
+          <button class="call-btn" id="callBtn">
+            <span>呼叫</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/components.js"></script>
+<script>
+  var LABEL_MAP = {
+    'opt-pet':    '宠物友好',
+    'opt-luggage':'大件行李',
+    'opt-speed':  '速度优先',
+    'opt-gender': '同性司机',
+    'opt-air':    '空气清新',
+    'opt-biz':    '商务用车',
+  };
+
+  App.initImageFallbacks();
+
+  App.initOptions(document.getElementById('optionsGrid'), {
+    callBtnEl: document.getElementById('callBtn'),
+    labelMap:  LABEL_MAP,
+  });
+
+  App.initCallBtn(document.getElementById('callBtn'), function () {
+    App.showToast('正在为你呼叫司机…');
+  });
+</script>
+</body>
+</html>

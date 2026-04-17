@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Design Tokens — Single source of truth for all visual values
+   Edit here to update the entire app consistently
+   ========================================================================== */
+
+:root {
+  /* --- Colors --- */
+  --color-purple:       #95a3ff;
+  --color-pink:         #df7fff;
+  --color-purple-light: rgba(149, 163, 255, 0.18);
+  --color-purple-mid:   rgba(149, 163, 255, 0.35);
+  --color-orange:       #f4790f;
+  --color-orange-light: rgba(244, 121, 15, 0.12);
+
+  --color-bg-app:       #f0f2fa;
+  --color-bg-card:      #f6f7fc;
+  --color-bg-white:     #ffffff;
+
+  --color-text-primary: #1a1a2e;
+  --color-text-sub:     #8a8a9a;
+  --color-text-disabled:#b0b0c0;
+
+  --color-border:       rgba(221, 221, 221, 0.87);
+  --color-border-focus: var(--color-purple);
+
+  /* --- Gradients --- */
+  --gradient-main:      linear-gradient(135deg, #95a3ff 0%, #df7fff 100%);
+  --gradient-warm:      linear-gradient(135deg, #f4790f 0%, #df7fff 100%);
+
+  /* --- Layout --- */
+  --app-width:          402px;
+  --app-min-height:     870px;
+
+  /* --- Border Radius --- */
+  --br-xs:    8px;
+  --br-sm:    12px;
+  --br-md:    20px;
+  --br-lg:    26px;
+  --br-xl:    38px;
+  --br-full:  9999px;
+
+  /* --- Spacing --- */
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  12px;
+  --space-lg:  16px;
+  --space-xl:  20px;
+  --space-2xl: 28px;
+
+  /* --- Typography --- */
+  --font-xs:   11px;
+  --font-sm:   13px;
+  --font-md:   15px;
+  --font-lg:   18px;
+  --font-xl:   22px;
+
+  /* --- Shadows --- */
+  --shadow-card:   0 2px 12px rgba(149, 163, 255, 0.15);
+  --shadow-btn:    0 4px 16px rgba(149, 163, 255, 0.45);
+  --shadow-phone:  0 30px 80px rgba(0, 0, 0, 0.25),
+                   0 0 0 10px #1a1a1a,
+                   0 0 0 12px #3a3a3a;
+
+  /* --- Transitions --- */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.2s ease;
+
+  /* --- Z-index layers --- */
+  --z-bg:       0;
+  --z-content:  5;
+  --z-ui:       10;
+  --z-overlay:  20;
+  --z-toast:    9999;
+}
