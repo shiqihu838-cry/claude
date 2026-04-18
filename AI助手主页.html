@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AI 出行 — 选择偏好</title>
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+<div class="phone">
+
+  <!-- Background -->
+  <div class="bg">
+    <img src="img/背景.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+    <div class="bg-fallback" style="display:none"></div>
+  </div>
+
+  <!-- Status bar -->
+  <div class="status-bar">
+    <img src="img/时间和电量.png" alt="">
+  </div>
+
+  <!-- Nav bar -->
+  <div class="nav-bar">
+    <button class="nav-btn" aria-label="返回" onclick="history.back()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+    </button>
+    <button class="nav-btn" aria-label="菜单">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round">
+        <line x1="7" y1="8"  x2="20" y2="8"/>
+        <line x1="11" y1="16" x2="20" y2="16"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Hero: avatar + trip + options -->
+  <div class="hero">
+
+    <img class="avatar"
+      src="https://www.figma.com/api/mcp/asset/350f0f81-6fb6-4b96-b7da-3b16af70ada2"
+      alt="AI 助手"
+      onerror="this.style.display='none'">
+
+    <div class="hero-content">
+
+      <!-- Trip header -->
+      <div class="trip-header">
+        <div class="trip-row">
+          <div class="trip-pill trip-pill--origin">
+            <span class="trip-dot"></span>
+            <span class="trip-label">现在</span>
+          </div>
+          <span class="trip-arrow">去</span>
+          <div class="trip-pill trip-pill--dest">
+            <span class="trip-dot"></span>
+            <span class="trip-label">望京恒电大厦</span>
+          </div>
+        </div>
+        <p class="wish-text">希望<span class="wish-blank" id="wishBlank">______</span></p>
+      </div>
+
+      <!-- Options grid -->
+      <div class="options-section">
+        <div class="options-cols" id="optGrid">
+
+          <!-- Left column: 宠物友好 / 速度优先 / 空气清新 / 低价优先 -->
+          <div class="options-col options-col--left">
+
+            <label class="opt-card" for="cb-pet">
+              <input type="checkbox" class="opt-checkbox" id="cb-pet">
+              <div class="opt-icon-img" style="background-image:url('img/宠物友好.png')"></div>
+              <div class="opt-label-group">
+                <span class="opt-label">宠物友好</span>
+                <div class="opt-check">
+                  <svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+            </label>
+
+            <!-- 为你推荐 badge + 速度优先 -->
+            <div style="position:relative;">
+              <div class="opt-badge-img" style="left:6.98px; top:-13px;"></div>
+              <label class="opt-card" for="cb-speed" style="padding-top:14px;">
+                <input type="checkbox" class="opt-checkbox" id="cb-speed">
+                <div class="opt-icon-img" style="background-image:url('img/速度优先.png')"></div>
+                <div class="opt-label-group">
+                  <span class="opt-label">速度优先</span>
+                  <div class="opt-check">
+                    <svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                </div>
+              </label>
+            </div>
+
+            <label class="opt-card" for="cb-air">
+              <input type="checkbox" class="opt-checkbox" id="cb-air">
+              <div class="opt-icon-img" style="background-image:url('img/空气清新.png')"></div>
+              <div class="opt-label-group">
+                <span class="opt-label">空气清新</span>
+                <div class="opt-check">
+                  <svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+            </label>
+
+            <label class="opt-card opt-card--disabled" for="cb-cheap">
+              <input type="checkbox" class="opt-checkbox" id="cb-cheap" disabled>
+              <div class="opt-icon-img" style="background-image:url('img/低价优先.png')"></div>
+              <div class="opt-label-group">
+                <span class="opt-label">低价优先</span>
+                <div class="opt-check">
+                  <svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+            </label>
+
+          </div>
+
+          <!-- Right column: 大件行李 / 同性司机 / 商务用车 / 安静司机 -->
+          <div class="options-col options-col--right">
+
+            <label class="opt-card" for="cb-luggage">
+              <input type="checkbox" class="opt-checkbox" id="cb-luggage">
+              <div class="opt-icon-img" style="background-image:url('img/大件行李.png')"></div>
+              <div class="opt-label-group">
+                <span class="opt-label">大件行李</span>
+                <div class="opt-check">
+                  <svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+            </label>
+
+            <label class="opt-card opt-card--gap6" for="cb-gender">
+              <input type="checkbox" class="opt-checkbox" id="cb-gender">
+              <div class="opt-icon-img" style="background-image:url('img/同性司机.png')"></div>
+              <div class="opt-label-group">
+                <span class="opt-label">同性司机</span>
+                <div class="opt-check">
+                  <svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+            </label>
+
+            <label class="opt-card" for="cb-biz">
+              <input type="checkbox" class="opt-checkbox" id="cb-biz">
+              <div class="opt-icon-img" style="background-image:url('img/商务用车.png')"></div>
+              <div class="opt-label-group">
+                <span class="opt-label">商务用车</span>
+                <div class="opt-check">
+                  <svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+            </label>
+
+            <label class="opt-card opt-card--disabled opt-card--gap6" for="cb-quiet">
+              <input type="checkbox" class="opt-checkbox" id="cb-quiet" disabled>
+              <div class="opt-icon-img" style="background-image:url('img/安静司机.png')"></div>
+              <div class="opt-label-group">
+                <span class="opt-label">安静司机</span>
+                <div class="opt-check">
+                  <svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+            </label>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Fade overlay -->
+  <div class="fade-overlay"></div>
+
+  <!-- Bottom: history cards + input bar -->
+  <div class="bottom-area">
+
+    <div class="cards-row">
+
+      <!-- Card 1 -->
+      <div class="hcard hcard--1">
+        <div class="hcard-price-row">
+          <div class="hcard-info-icon"></div>
+          <div class="hcard-price-nums">
+            <span class="hcard-est">预估</span>
+            <span class="hcard-num">12.9~17.8</span>
+            <span class="hcard-unit">元</span>
+          </div>
+          <div class="hcard-edit"></div>
+        </div>
+        <div class="hcard-time-row">
+          <span class="hcard-time">08：30</span>
+          <span class="hcard-dest">去「望京恒电大厦」</span>
+        </div>
+        <div class="hcard-tags">
+          <span class="htag htag--orange">速度优先</span>
+          <span class="htag htag--orange">安静司机</span>
+          <span class="htag htag--grey">已备注</span>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="hcard hcard--2">
+        <div class="hcard-price-row">
+          <div class="hcard-info-icon"></div>
+          <div class="hcard-price-nums">
+            <span class="hcard-est">预估</span>
+            <span class="hcard-num">12.9~17.8</span>
+            <span class="hcard-unit">元</span>
+          </div>
+          <div class="hcard-edit"></div>
+        </div>
+        <div class="hcard-time-row">
+          <span class="hcard-time">现在</span>
+          <span class="hcard-dest">去「西湖文化广场」</span>
+        </div>
+        <div class="hcard-tags">
+          <span class="htag htag--orange">宠物友好</span>
+          <span class="htag htag--orange">空气清新</span>
+          <span class="htag htag--grey">已备注</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Input bar -->
+    <div class="input-wrap">
+      <div class="input-inner">
+        <div class="input-left">
+          <button class="mic-btn" aria-label="语音输入">
+            <img src="img/语音.png" alt="语音">
+          </button>
+          <span class="input-ph">发消息或按住说话...</span>
+        </div>
+        <button class="call-btn" id="callBtn">
+          <span>呼叫</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/index.js"></script>
+</body>
+</html>
